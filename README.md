@@ -1,8 +1,23 @@
-# HariKu
+<img src="docs/gambar/kepala.png" width="100%" alt="HariKu, aplikasi desktop pencatat kebiasaan dan jadwal mingguan">
 
 Aplikasi desktop pencatat kebiasaan harian (habit tracker) dan jadwal mingguan. Setiap kebiasaan yang dicentang memberi EXP dan poin. EXP menaikkan level, poin bisa ditukar dengan hadiah buatan sendiri.
 
-![Halaman Hari Ini di HariKu](docs/gambar/hari-ini.png)
+## Tampilan
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/gambar/hari-ini.png" alt="Hari Ini"><br><b>Hari Ini</b></td>
+    <td width="50%" align="center"><img src="docs/gambar/kebiasaan.png" alt="Kebiasaan"><br><b>Kebiasaan</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/gambar/jadwal.png" alt="Jadwal"><br><b>Jadwal</b></td>
+    <td width="50%" align="center"><img src="docs/gambar/laporan.png" alt="Laporan"><br><b>Laporan</b></td>
+  </tr>
+</table>
+
+Di layar HP, menu pindah ke bawah:
+
+<p align="center"><img src="docs/gambar/hp.png" alt="HariKu di layar HP" width="240"></p>
 
 ## Fitur
 
@@ -21,61 +36,20 @@ Tampilan bisa diganti ke mode terang atau gelap, dan menyesuaikan ukuran HP, tab
 
 Aturan: kebiasaan mudah memberi +10 EXP dan +5 poin, sedang +20 dan +10, sulit +30 dan +15. Setiap 100 EXP, level naik 1. Tingkat kebiasaan tidak bisa diganti selama hari ini sudah dicentang, supaya EXP yang ditarik saat batal selalu sama dengan yang diberikan.
 
-## Tampilan
+## Teknologi
 
-| Kebiasaan | Jadwal |
+| Bagian | Dipakai |
 |---|---|
-| ![Kebiasaan](docs/gambar/kebiasaan.png) | ![Jadwal](docs/gambar/jadwal.png) |
-| **Hadiah** | **Laporan** |
-| ![Hadiah](docs/gambar/hadiah.png) | ![Laporan](docs/gambar/laporan.png) |
+| Antarmuka | Vue 3, Vite, Tailwind CSS |
+| Backend | Laravel (PHP) |
+| Database | MySQL atau MariaDB |
+| Desktop | NW.js |
+| Tabel dan grafik | Tabulator, Highcharts |
+| PDF | html2pdf, mPDF |
 
-Tampilan di HP:
+Penerapannya di kode dan struktur folder dijelaskan di [catatan teknis](docs/catatan-teknis.md).
 
-<img src="docs/gambar/hp.png" alt="HariKu di layar HP" width="260">
-
-## Teknologi dan penerapannya
-
-| Bagian | Dipakai di |
-|---|---|
-| UI Framework: Tailwind CSS | `frontend/src/gaya.css`, class di semua file `.vue` |
-| Vue 3 + Vite, vue-router (hash) | `frontend/src` |
-| Variabel, fungsi, if/switch, array, perulangan | `fungsi.js`, `HariIni.vue`, `Laporan.vue`, `Utama.php` |
-| Library JS sebagai file di dalam project: Tabulator, SweetAlert2, Highcharts, html2pdf | `index.html`, `frontend/public/plugin` |
-| Offline Storage (localStorage) | `fungsi.js` (simpanPengguna, ambilPengguna, ambilTema) |
-| API Laravel: controller `Utama`, model `Mdata`, respons `kode`/`status`/`data` | `backend/app` |
-| Pemeriksaan isian di API: nama, jam, harga, dan ganti tingkat | `Utama.php` (cekNama, cekJadwal, cekHadiah, updateKebiasaan) |
-| Client Handler (fetch GET/POST) | `fungsi.js` (kirimData), `Tentang.vue` |
-| PDF server mPDF | `Utama.php` (cetakLaporan), `cetaklaporan.blade.php` |
-| Obfuscate, mengacak kode JS hasil build | `frontend/obfuscate.js`, dijalankan oleh `buat-desktop.bat` |
-| Aplikasi desktop NW.js | `buat-desktop.bat`, `frontend/nw-package.json` |
-
-## Struktur folder penting
-
-```
-backend/
-  app/Http/Controllers/Utama.php   -> menerima request, membalas JSON
-  app/Models/Mdata.php             -> semua query SQL
-  routes/api.php                   -> daftar alamat API
-  resources/views/cetaklaporan.blade.php -> tampilan PDF mPDF
-  database/hariku.sql              -> database + data contoh
-frontend/
-  index.html                       -> memuat library dari public/plugin
-  obfuscate.js                     -> mengacak kode JS hasil build
-  nw-package.json                  -> manifest NW.js, disalin menjadi package.json
-  vite.config.js                   -> memasang plugin Vue dan Tailwind
-  public/plugin/                   -> library offline: bootstrap-icons, tabulator, sweetalert2, highcharts, html2pdf
-  src/gaya.css                     -> warna, mode gelap, dan class buatan sendiri (.tombol, .isian, .stabilo)
-  src/fungsi.js                    -> fungsi bantu (localStorage, fetch, pesan, tema, level)
-  src/router.js                    -> daftar halaman
-  src/Home.vue, src/components/    -> Sidebar, Navbar (HP), MenuBawah (HP), Profil, Footer
-  src/contents/                    -> isi setiap halaman
-```
-
-## Mengganti warna
-
-Semua warna ada di bagian atas `frontend/src/gaya.css`. Ubah `--color-aksen` untuk mengganti warna utama; bagian `.dark` berisi warna mode gelap.
-
-## Cara menjalankan
+## Menjalankan
 
 1. Nyalakan MySQL/MariaDB (misalnya dari XAMPP).
 2. Import file `backend/database/hariku.sql` lewat phpMyAdmin. File ini membuat database `hariku`. Import ulang akan mengembalikan data ke contoh awal.
@@ -94,7 +68,9 @@ npm install
 
 Akun contoh: email `demo@hariku.test`, password `password`.
 
-## Aplikasi desktop (NW.js)
+<details>
+<summary><b>Membuat aplikasi desktop (NW.js)</b></summary>
+<br>
 
 Unduh [NW.js](https://nwjs.io) versi Windows x64, lalu ekstrak isinya ke folder `nwjs` di sebelah `buat-desktop.bat`. Lokasi lain bisa diberikan langsung: `buat-desktop.bat "C:\lokasi\nwjs"`.
 
@@ -115,6 +91,8 @@ HariKu-Desktop/
 ```
 
 Aplikasi desktop mengambil data dari `http://localhost:8000/api/`, jadi backend Laravel dan MySQL harus dinyalakan dulu (`jalankan.bat`). Internet tidak dibutuhkan, karena semua library disimpan di `frontend/public/plugin` dan ikut disalin ke `dist`. Internet hanya dipakai saat memasang paket pertama kali (`composer install` dan `npm install`).
+
+</details>
 
 ## Versi lama
 
