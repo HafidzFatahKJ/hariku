@@ -1,0 +1,14 @@
+{
+    "name": "HariKu",
+    "version": "1.0.0",
+    "main": "dist/index.html",
+    "window": {
+        "title": "HariKu",
+        "width": 1600,
+        "height": 900,
+        "min_width": 380,
+        "min_height": 600,
+        "position": "center",
+        "resizable": true
+    }
+}

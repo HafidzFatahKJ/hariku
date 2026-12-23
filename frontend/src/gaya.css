@@ -1,0 +1,146 @@
+/* gaya.css: tampilan HariKu dengan Tailwind CSS (UI Framework, materi teori 1) */
+@import "tailwindcss";
+
+/* ===================== WARNA DAN FONT =====================
+   Aturan lengkapnya ada di DESIGN.md.
+   Setiap --color-xxx otomatis menjadi class Tailwind.
+   Contoh: --color-aksen  ->  bg-aksen, text-aksen, border-aksen
+   Kode warna ditulis hex (#...) karena html2pdf belum mengenal format oklch.
+   Supaya selaras, semua latar dan tulisan memakai keluarga warna yang sama: biru. */
+@theme {
+    --font-sans: "Hanken Grotesk Variable", "Segoe UI", sans-serif;
+
+    --color-sampul: #dbe6f5;      /* sampul buku: latar paling belakang */
+    --color-latar: #f7fafe;       /* kertas halaman */
+    --color-lembut: #e8f0fb;      /* isian, tombol biasa, dan baris yang disorot */
+    --color-kartu: #ffffff;       /* kotak form dan pesan */
+    --color-garis: #22304a24;     /* garis tipis. 2 angka terakhir (24) = tembus pandang 14% */
+    --color-teks: #22304a;        /* tulisan utama */
+    --color-redup: #55637d;       /* tulisan keterangan */
+    --color-aksen: #2563b8;       /* pulpen biru: semua yang bisa diklik */
+    --color-di-aksen: #ffffff;    /* tulisan di atas warna aksen */
+    --color-aksen-muda: #d3e2f8;  /* latar biru tipis */
+    --color-aksen-teks: #1d4d92;  /* tulisan di atas aksen-muda */
+    --color-stabilo: #ffdc74;     /* stabilo kuning: yang sudah selesai dan kemajuan */
+    --color-di-stabilo: #22304a;  /* tulisan di atas stabilo */
+    --color-bahaya: #b42318;      /* hapus dan pesan salah */
+    --color-bahaya-muda: #fde9e7;
+    --color-jalur: #22304a1f;     /* latar bar yang belum terisi */
+
+    /* Warna ikon menu. Hanya untuk ikon, bukan untuk latar */
+    --color-menu-biru: #2563b8;
+    --color-menu-ungu: #7a4fb5;
+    --color-menu-hijau: #2a7a53;
+    --color-menu-jingga: #ad5019;
+    --color-menu-mawar: #b43f68;
+    --color-menu-toska: #1a7580;
+    --color-menu-abu: #55637d;
+}
+
+/* Mode gelap: saat <html> punya class "dark", nilai warnanya diganti.
+   Makin dekat ke pengguna, warnanya makin terang: sampul -> latar -> kartu -> lembut. */
+.dark {
+    color-scheme: dark;
+    --color-sampul: #121a2a;
+    --color-latar: #1a2437;
+    --color-lembut: #27344d;
+    --color-kartu: #202b41;
+    --color-garis: #e6ebf524;
+    --color-teks: #e6ebf5;
+    --color-redup: #a9b5cb;
+    --color-aksen: #8db8f5;
+    --color-di-aksen: #121a2a;
+    --color-aksen-muda: #2f4469;
+    --color-aksen-teks: #c9defc;
+    --color-stabilo: #e9c46a;     /* tetap kuning, sedikit diredupkan supaya tidak silau */
+    --color-di-stabilo: #22304a;
+    --color-bahaya: #ffa79c;
+    --color-bahaya-muda: #4a2a35;
+    --color-jalur: #e6ebf524;
+    --color-menu-biru: #8db8f5;
+    --color-menu-ungu: #c3a6f0;
+    --color-menu-hijau: #8fd0ae;
+    --color-menu-jingga: #f0b08c;
+    --color-menu-mawar: #f2a3bd;
+    --color-menu-toska: #83cdd6;
+    --color-menu-abu: #a9b5cb;
+}
+
+/* ===================== DASAR ===================== */
+@layer base {
+    body { @apply bg-latar text-teks font-sans antialiased; }
+    h1 { @apply text-2xl font-semibold tracking-tight sm:text-3xl; }
+    h2 { @apply text-base font-semibold; }
+    button, summary { cursor: pointer; }
+    /* Garis fokus supaya pengguna keyboard tahu posisi mereka */
+    :focus-visible { outline: 2px solid var(--color-aksen); outline-offset: 2px; }
+}
+
+/* ===================== KOMPONEN =====================
+   @apply menggabungkan beberapa class Tailwind menjadi satu nama,
+   supaya tidak menulis class panjang yang sama berulang-ulang. */
+@layer components {
+    .tombol { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-lembut px-4 text-sm font-semibold transition hover:bg-aksen-muda active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; }
+    .tombol-utama { @apply bg-aksen text-di-aksen hover:bg-aksen hover:brightness-110; }
+    .tombol-bahaya { @apply bg-bahaya-muda text-bahaya hover:bg-bahaya-muda hover:brightness-95; }
+    .tombol-ikon { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-lg text-redup transition hover:bg-aksen-muda hover:text-aksen-teks active:scale-90; }
+
+    .label { @apply mb-1.5 block text-sm font-semibold; }
+    .isian { @apply block min-h-11 w-full rounded-xl border border-garis bg-lembut px-3.5 text-base text-teks transition placeholder:text-redup hover:border-aksen; }
+    .pesan-form { @apply rounded-xl bg-bahaya-muda px-3.5 py-2.5 text-sm font-medium text-bahaya; }
+
+    /* Coretan stabilo di belakang tulisan. Lebarnya 0% (belum selesai) lalu melebar ke 100%
+       saat class "stabilo-penuh" dipasang. clone = setiap baris tulisan ikut dicoret.
+       Sudutnya sengaja tidak sama supaya mirip goresan spidol asli */
+    .stabilo { padding: 0.12em 0.45em; margin-left: -0.45em; border-radius: 0.5em 0.8em 0.6em 0.9em; box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--color-stabilo), var(--color-stabilo)) no-repeat; background-size: 0% 100%; transition: background-size 0.35s ease-out, color 0.2s; }
+    .stabilo-penuh { background-size: 100% 100%; color: var(--color-di-stabilo); }
+
+    /* Tab menu yang aktif. Dua lengkungan kecil (before = atas, after = bawah)
+       membuat tab terlihat mengalir ke halaman, bukan menempel kaku */
+    .tab-aktif { @apply rounded-l-2xl bg-latar; }
+    .tab-aktif::before, .tab-aktif::after { content: ""; position: absolute; right: 0; width: 1rem; height: 1rem; }
+    .tab-aktif::before { top: -1rem; background: radial-gradient(circle at 0 0, transparent 1rem, var(--color-latar) 1.03rem); }
+    .tab-aktif::after { bottom: -1rem; background: radial-gradient(circle at 0 100%, transparent 1rem, var(--color-latar) 1.03rem); }
+
+    /* Gerakan: halaman baru muncul lembut, kotak centang memantul kecil */
+    .halaman { animation: muncul 0.25s ease-out; }
+    .pantul { animation: pantul 0.3s ease-out; }
+
+    /* Kotak form (elemen <dialog>). Di HP menempel di bawah, di layar besar di tengah */
+    .modal { @apply mx-auto mt-auto mb-0 max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-kartu p-6 text-teks sm:my-auto sm:max-w-lg sm:rounded-3xl; }
+    .modal::backdrop { background: rgb(18 26 42 / 0.55); }
+    .modal[open] { animation: muncul 0.25s ease-out; }
+}
+
+@keyframes muncul { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pantul { from { transform: scale(0.75); } 60% { transform: scale(1.12); } }
+
+/* ===================== LIBRARY LUAR =====================
+   Ditulis di luar @layer supaya menang atas CSS bawaan Tabulator dan SweetAlert2 */
+/* Dilebarkan 0.75rem ke kiri dan kanan supaya tulisannya lurus dengan judul halaman */
+.tabulator { background: transparent; border: 0; font-size: 1rem; margin: 0 -0.75rem; width: calc(100% + 1.5rem); }
+.tabulator .tabulator-header,
+.tabulator .tabulator-header .tabulator-col { background: transparent !important; color: var(--color-redup); border: 0; font-weight: 400; font-size: 0.875rem; }
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content { padding-left: 0.75rem; }
+.tabulator .tabulator-tableholder { background: transparent; }
+.tabulator .tabulator-tableholder .tabulator-table { background: transparent; color: var(--color-teks); }
+.tabulator .tabulator-tableholder .tabulator-placeholder .tabulator-placeholder-contents { color: var(--color-redup); font-size: 1rem; font-weight: 400; }
+.tabulator .tabulator-row { background: transparent !important; color: var(--color-teks); border: 0; border-radius: 0.875rem; min-height: 3.5rem; transition: background-color 0.15s; }
+.tabulator .tabulator-row:hover { background: var(--color-lembut) !important; }
+.tabulator .tabulator-row .tabulator-cell { display: inline-flex; align-items: center; height: 3.5rem !important; border: 0; padding: 0 0.75rem; white-space: normal; line-height: 1.3; }
+.tabulator .tabulator-row .tabulator-cell:first-child { font-weight: 600; }
+.tabulator .tabulator-footer { background: transparent; border: 0; color: var(--color-redup); }
+.tabulator .tabulator-footer .tabulator-page { min-width: 2.5rem; min-height: 2.5rem; border: 0; border-radius: 0.75rem; background: transparent; color: var(--color-teks); opacity: 1; }
+.tabulator .tabulator-footer .tabulator-page:hover { background: var(--color-lembut); color: var(--color-teks); }
+.tabulator .tabulator-footer .tabulator-page:disabled { opacity: 0.45; }
+.tabulator .tabulator-footer .tabulator-page.active { background: var(--color-aksen); color: var(--color-di-aksen); }
+
+div.swal2-container .swal2-popup { background: var(--color-kartu); color: var(--color-teks); border-radius: 1.5rem; font-family: var(--font-sans); }
+div.swal2-container .swal2-popup .swal2-styled { border-radius: 0.75rem; font-weight: 600; box-shadow: none; }
+div.swal2-container .swal2-popup .swal2-confirm { background: var(--color-aksen); color: var(--color-di-aksen); }
+div.swal2-container .swal2-popup .swal2-cancel { background: var(--color-lembut); color: var(--color-teks); }
+
+/* Pengguna yang mematikan animasi di Windows tidak melihat gerakan */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

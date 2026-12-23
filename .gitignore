@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+dist/
+.env
+*.sqlite
+HariKu-Desktop/
+HariKu-Desktop.zip
+RihlahQuest-Desktop/
+RihlahQuest-Desktop.zip
